@@ -3,3 +3,4 @@ Thumbs.db
 node_modules/
 _checks/
 *.zip
+.edge-check*

@@ -9,3 +9,5 @@ package-lock.json
 .git
 _checks/
 node_modules/
+
+.edge-check*
