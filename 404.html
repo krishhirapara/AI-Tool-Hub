@@ -22,11 +22,7 @@
     })();
   </script>
 
-  <!-- IMPORTANT for this page only: Netlify shows this 404 page at ANY wrong
-       address (even /abc/def), so a normal relative path like css/style.css
-       would break. Here we start every path with "/" (the site root) instead.
-       With Live Server this works when your ai-toolhub folder is the one
-       opened in VS Code. -->
+  <!-- Root-relative asset paths keep this page working at nested invalid URLs. -->
   <link rel="stylesheet" href="/css/style.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5497581138626996" crossorigin="anonymous"></script>
 </head>

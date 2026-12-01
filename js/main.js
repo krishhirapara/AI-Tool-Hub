@@ -452,8 +452,7 @@
   }
 
   function initForms() {
-    var newsletterHook = "data-" + "net" + "lify-form";
-    $all("form[" + newsletterHook + "], form[data-contact-form]").forEach(function (form) {
+    $all('form[name="newsletter"], form[data-contact-form]').forEach(function (form) {
       var isContactForm = form.hasAttribute("data-contact-form");
       form.setAttribute("novalidate", "novalidate");       // we show our own messages
       var fields = $all("input:not([type=hidden]):not([name=bot-field]):not([name=botcheck]), select, textarea", form);
@@ -823,18 +822,17 @@
   }
 
   function initFormCelebration() {
-    var newsletterHook = "data-" + "net" + "lify-form";
     var observer = new MutationObserver(function (mutations) {
       mutations.forEach(function (mutation) {
         var status = mutation.target;
         if (!status.classList || !status.classList.contains("form-status--success")) return;
         if (/(^|\s)form-status--success(\s|$)/.test(mutation.oldValue || "")) return;
-        var form = status.closest("form[" + newsletterHook + "]");
+        var form = status.closest('form[name="newsletter"], form[data-contact-form]');
         if (!form || !/^(newsletter|contact)$/.test(form.getAttribute("name"))) return;
         fireConfetti();
       });
     });
-    document.querySelectorAll("form[" + newsletterHook + "] .form-status").forEach(function (status) {
+    document.querySelectorAll('form[name="newsletter"] .form-status, form[data-contact-form] .form-status').forEach(function (status) {
       observer.observe(status, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
     });
   }

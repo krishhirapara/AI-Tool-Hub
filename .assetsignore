@@ -1,7 +1,6 @@
 src/
 wrangler.jsonc
 wrangler.toml
-netlify.toml
 package.json
 package-lock.json
 .gitignore
